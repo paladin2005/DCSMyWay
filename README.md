@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/paladin2005/DCSMyWay/releases/latest/download/DCSMyWay.exe"><img src="https://img.shields.io/github/v/release/paladin2005/DCSMyWay?label=download%20DCSMyWay.exe" alt="Download DCSMyWay.exe"></a>
+  <a href="https://github.com/paladin2005/DCSMyWay/releases/latest/download/DCSMyWay.zip"><img src="https://img.shields.io/github/v/release/paladin2005/DCSMyWay?label=download%20DCSMyWay.zip" alt="Download DCSMyWay.zip"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-blue" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/status-beta-orange" alt="Beta">
 </p>
@@ -42,7 +42,7 @@
 
 | | |
 |---|---|
-| **One file, nothing to install** | Download `DCSMyWay.exe` and run it. No installer, no .NET or Windows App SDK runtime to install. |
+| **Nothing to install** | Unzip it and run `DCSMyWay.exe`. No installer, no .NET or Windows App SDK runtime to install. |
 | **Installs its own DCS scripts** | On every start it copies its scripts into `Saved Games\DCS`, adds its line to `Export.lua` (with a backup, leaving the lines of SimShaker, WinWing, TelemFFB and others exactly as they were) and keeps everything up to date when you get a new version. No files to copy by hand. |
 | **Never types blind** | On the F/A-18C, A-10C, AH-64D, Ka-50 and Mirage F1EE every step is checked against the cockpit displays before the next one, and every waypoint is read back after it is entered. If something doesn't respond, the transfer stops and tells you exactly what happened instead of carrying on with the wrong page. |
 | **Knows what is already in the jet** | Each waypoint gets a checkmark the moment it is confirmed in the cockpit. Add new points later and only those are sent, right after the last one. A cancelled or failed transfer keeps the checkmarks of the points that made it. |
@@ -69,10 +69,10 @@ Not supported yet: AV-8B, F-15E, M-2000C, OH-58D and the mods. If you fly one of
 
 ## Download and first run
 
-1. Download [**DCSMyWay.exe**](https://github.com/paladin2005/DCSMyWay/releases/latest/download/DCSMyWay.exe) (or pick a version on the [Releases page](https://github.com/paladin2005/DCSMyWay/releases)).
-2. Put it anywhere you like (your desktop is fine) and double-click it.
+1. Download [**DCSMyWay.zip**](https://github.com/paladin2005/DCSMyWay/releases/latest/download/DCSMyWay.zip) (or pick a version on the [Releases page](https://github.com/paladin2005/DCSMyWay/releases)).
+2. Unzip it anywhere you like, open the `DCSMyWay` folder and double-click `DCSMyWay.exe`. Keep the exe together with the other files in the folder.
    - The exe isn't signed yet, so Windows SmartScreen may say *"Windows protected your PC"*. Click **More info** and then **Run anyway**.
-   - The first start takes a second longer while it unpacks itself.
+   - To update, close DCSMyWay, delete the old `DCSMyWay` folder (or the old `DCSMyWay.exe` from 0.1.0) and unzip the new one. Your settings are kept.
 3. DCSMyWay finds your DCS folder in `Saved Games` and installs its scripts. A green message tells you what it did:
    - **Restart DCS** if it was running, so it loads the new scripts.
 4. Start a mission. When the aircraft chip appears at the top of the window, you're connected.
@@ -218,7 +218,7 @@ Before a transfer, put the display DCSMyWay reads on the right page. The app tel
 | F-16C | The DED on its main page | It gets back to the main DED page by itself (RTN) from any page |
 | F/A-18C | The HSI on one of the displays | It sets the HSI DATA page to decimal minutes and PRECISE by itself. Waypoint 0 (usually your airfield) is never used |
 | A-10C | The CDU turned on | Waypoints are created when they don't exist yet and added to the active flight plan. Names are entered too |
-| AH-64D | The TSD in NAV phase on one of your MPDs | Waypoints share W01–W50 with hazards. Targets get the next free T## |
+| AH-64D | The TSD in NAV phase on one of your MPDs | Waypoints share W01–W50 with hazards. Targets get the next free T##. With no waypoints in the aircraft the app shows WPT 0 and starts at W01 |
 | Ka-50 | The PVI-800 on OPER with a waypoint selected (WPT) | No elevation is stored. It ends back on OPER with the waypoint you had |
 | Mirage F1EE | The INS turned on (the CE and BE have no INS) | No elevation is stored. It never touches the INS modes selector |
 
@@ -242,8 +242,8 @@ Not tested in VR yet. The cockpit transfer, the shortcuts and the F10 route don'
 ## Uninstall
 
 1. In DCSMyWay open **Settings** and click **Remove from DCS**. It deletes its scripts from `Saved Games` and only the lines it added to `Export.lua` and `autoexec.cfg`, then closes.
-2. Delete `DCSMyWay.exe`.
-3. Optionally delete `%LocalAppData%\DCSMyWay` (your settings) and `%TEMP%\.net\DCSMyWay` (the unpacked app).
+2. Delete the `DCSMyWay` folder.
+3. Optionally delete `%LocalAppData%\DCSMyWay` (your settings) and, if you used 0.1.0, `%TEMP%\.net\DCSMyWay`.
 
 ## Building from source
 
@@ -255,7 +255,7 @@ dotnet test
 dotnet publish src/DCSMyWay -c Release
 ```
 
-The published app is `dist/DCSMyWay.exe`.
+The published app is the `dist` folder.
 
 ## Credits
 
